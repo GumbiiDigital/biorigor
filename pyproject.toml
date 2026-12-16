@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "biorigor"
+version = "0.1.0"
+description = "Deterministic experimental rigor, leakage, placebo, and citation auditor for single-cell, spatial, and tabular biology."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+anndata = [
+    "anndata>=0.10",
+    "h5py>=3.9",
+]
+viz = [
+    "matplotlib>=3.8",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+biorigor = "biorigor.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/biorigor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

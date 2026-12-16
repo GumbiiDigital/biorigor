@@ -1,0 +1,181 @@
+{
+  "biorigor_version": "0.1.0",
+  "quick_mode": false,
+  "dataset_source": "pbmc3k_public_h5ad",
+  "host": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.14"
+  },
+  "planted_flaws": {
+    "detected": 6,
+    "total": 6,
+    "recall": 1.0
+  },
+  "clean_controls": {
+    "passed": 6,
+    "false_alarms": 0,
+    "total": 6,
+    "false_alarm_rate": 0.0
+  },
+  "scenarios": [
+    {
+      "id": "flaw_01_donor_overlap",
+      "kind": "planted_flaw",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.009096,
+      "placebo_verdict": null
+    },
+    {
+      "id": "flaw_02_spatial_interleaving",
+      "kind": "planted_flaw",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.008164,
+      "placebo_verdict": null
+    },
+    {
+      "id": "flaw_03_presplit_scaling",
+      "kind": "planted_flaw",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.00584,
+      "placebo_verdict": null
+    },
+    {
+      "id": "flaw_04_cell_marginal_placebo_trap",
+      "kind": "planted_flaw",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.059227,
+      "placebo_verdict": "FAIL_PLACEBO_TRAP"
+    },
+    {
+      "id": "flaw_05_spatial_coord_shuffle_placebo_trap",
+      "kind": "planted_flaw",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.112195,
+      "placebo_verdict": "FAIL_PLACEBO_TRAP"
+    },
+    {
+      "id": "flaw_06_gene_panel_mismatch_and_bad_doi",
+      "kind": "planted_flaw",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "FAIL",
+      "observed_verdict": "FAIL",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.217612,
+      "placebo_verdict": null
+    },
+    {
+      "id": "clean_01_disjoint_donor_raw_counts",
+      "kind": "clean_control",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "PASS",
+      "observed_verdict": "PASS",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.032336,
+      "placebo_verdict": null
+    },
+    {
+      "id": "clean_02_separated_spatial_fovs",
+      "kind": "clean_control",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "PASS",
+      "observed_verdict": "PASS",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.036223,
+      "placebo_verdict": "PASS_GATE"
+    },
+    {
+      "id": "clean_03_train_only_zscore_scaling",
+      "kind": "clean_control",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "PASS",
+      "observed_verdict": "PASS",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.00778,
+      "placebo_verdict": null
+    },
+    {
+      "id": "clean_04_cell_aligned_predictor_vs_placebos",
+      "kind": "clean_control",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "PASS",
+      "observed_verdict": "PASS",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.059008,
+      "placebo_verdict": "PASS_GATE"
+    },
+    {
+      "id": "clean_05_sparse_h5ad_roundtrip",
+      "kind": "clean_control",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "PASS",
+      "observed_verdict": "PASS",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.034869,
+      "placebo_verdict": "PASS_GATE"
+    },
+    {
+      "id": "clean_06_verified_citations_clean_split",
+      "kind": "clean_control",
+      "dataset_source": "pbmc3k_public_h5ad",
+      "expected_verdict": "PASS",
+      "observed_verdict": "PASS",
+      "expected_condition_met": true,
+      "passed_scenario": true,
+      "elapsed_seconds": 0.210431,
+      "placebo_verdict": null
+    }
+  ],
+  "scale_benchmarks": [
+    {
+      "n_cells": 10000,
+      "n_genes": 64,
+      "overall_verdict": "PASS",
+      "elapsed_seconds": 0.3546,
+      "cells_per_second": 28204.6,
+      "peak_rss_mb": 308.61
+    },
+    {
+      "n_cells": 50000,
+      "n_genes": 64,
+      "overall_verdict": "PASS",
+      "elapsed_seconds": 1.3846,
+      "cells_per_second": 36110.6,
+      "peak_rss_mb": 430.7
+    },
+    {
+      "n_cells": 250000,
+      "n_genes": 64,
+      "overall_verdict": "PASS",
+      "elapsed_seconds": 3.7984,
+      "cells_per_second": 65817.5,
+      "peak_rss_mb": 1063.97
+    }
+  ]
+}
